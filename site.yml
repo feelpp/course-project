@@ -21,7 +21,12 @@ output:
 antora:
   extensions:
   - '@antora/collector-extension'
-  - '@feelpp/antora-extensions'
+  - require: '@feelpp/antora-extensions'
+    # The course collector already exports the notebooks.
+    jupyter: false
+    pagefind:
+      force_language: en
+  - ./scripts/pagefind-ui.js
 asciidoc:
   attributes:
     project_name: Course Project
