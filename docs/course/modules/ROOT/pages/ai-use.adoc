@@ -10,9 +10,15 @@ AI suggestion → inspect → git diff → understand → test → validate → 
 
 * Never provide credentials, SSH private keys, API secrets, confidential information or protected datasets to external AI services.
 * Do not blindly execute generated shell commands. Explain their paths, expansions, permissions and side effects first.
-* Check generated code, dependencies, citations and scientific results against evidence. A plausible output is not validation.
+* Check generated code, dependencies, citations and scientific results against original sources and independent calculations. A plausible output is not validation.
 * Add tests for the intended behaviour, including failure cases. Check units, data leakage, numerical tolerances and reproducibility independently of the assistant's explanation.
 * When AI is allowed, add a short disclosure in the PR/report: tool, purpose, affected work, and how you checked it. Do not include sensitive prompts.
+
+== Full disclosure for the M1 FEM project
+
+Follow the https://master-csmi.github.io/csmi/en/csmi/ai-policy.html[CSMI AI policy] and `AI-USAGE.adoc` in your repository. Keep `AI-DISCLOSURE.adoc` up to date from V0. Include code completion, agents and assistance with tests, figures, writing or slides.
+
+For each session or group of related suggestions, record the date, tool, provider and model version when available. Summarize the request, name the affected files or PRs, explain what you kept, changed or rejected, and link to your independent checks. Reference the entries in your PRs and summarize your use in the report and presentation. If you used no AI tools, state this explicitly.
 
 == Assessment modes
 
@@ -22,7 +28,7 @@ AI suggestion → inspect → git diff → understand → test → validate → 
 |Individual / no AI |Complete the task independently with only the resources specified in the assessment.
 |Open documentation / no AI |Consult the permitted documentation; do not use assistants or AI completion.
 |AI-assisted project |Use assistance with disclosure, review, tests and personal accountability.
-|AI-critical exercise |Evaluate supplied or generated output; identify errors and demonstrate corrections with evidence.
+|AI-critical exercise |Evaluate supplied or generated output; identify errors and verify corrections with tests or references.
 |===
 
-The teaching team states the mode for each assessment. Permission in a project does not extend automatically to an individual check. See xref:assessment.adoc[assessment evidence].
+The teaching team states the mode for each assessment. Permission in a project does not extend automatically to an individual check. See xref:assessment.adoc[assessment criteria].

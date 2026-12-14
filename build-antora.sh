@@ -11,7 +11,7 @@ if ! python -c "import IPython, ipykernel, jupyter" >/dev/null 2>&1; then
   pip install -r requirements.txt
 fi
 
-npx antora --stacktrace generate --log-failure-level warn --cache-dir cache --clean site.yml
+npx antora --stacktrace generate --log-failure-level warn --cache-dir cache --clean "$@" site.yml
 
 python scripts/build-course-bundle.py
 python scripts/check-course-bundle.py

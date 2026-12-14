@@ -14,17 +14,13 @@
 *🟢 FOUNDATIONAL LEVEL* | *Prerequisites:* None | *Time:* 2-3 hours | *For:* Mathematics students new to command-line interfaces
 ====
 
-[.callout.note]
---
-**Why Linux for Mathematicians?**
-
+== Why Linux for Mathematicians?
 Most mathematical software (MATLAB, Mathematica, SageMath), high-performance computing clusters, and research computing environments run on Linux systems. Understanding basic Linux commands enables you to:
 
 - Access and use computational clusters for large-scale mathematical computations
-- Manage mathematical datasets and simulation results efficiently  
+- Manage mathematical datasets and simulation results efficiently
 - Collaborate with computational scientists and engineers
 - Use powerful mathematical software packages available only on Linux
---
 
 [IMPORTANT]
 ====
@@ -32,10 +28,6 @@ The pages can be downloaded via the green button at the top right of the page. C
 ====
 
 As a mathematics student, you'll frequently need to work with computational tools and high-performance computing systems. Linux skills are essential for accessing mathematical software, managing research data, and running computational experiments.
-
-== Linux Learning Modules
-
-The following modules will guide you through essential Linux skills:
 
 == Basic Linux Navigation Commands
 

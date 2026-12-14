@@ -10,7 +10,7 @@ A project is a sequence of explainable, checked changes. Use Git/GitHub througho
 issue → branch → commits → PR → review → CI → merge → closed issue
 ----
 
-Write an issue with the problem, acceptance criteria and a small scope. Create a branch; inspect `git diff` and `git diff --staged`; commit a coherent change. Open a PR linked to the issue, request review and make CI pass before merging. CI also runs during review; a review and the checks must apply to the final revision. Use milestones for deliverables, labels for work type, and a GitHub Project board for status.
+Write an issue with the problem, acceptance criteria and a small scope. Create a branch; inspect `git diff` and `git diff --staged`; commit a coherent change. Open a PR linked to the issue, document your self-review and make CI pass before merging. Request a peer review for team exercises. CI also runs during review; a review and the checks must apply to the final revision. Use milestones for deliverables, labels for work type, and a GitHub Project board for status.
 
 Practice with xref:git-github:github-review-projects-lab.adoc[the GitHub lab], xref:git-github:github-how-to-write-issues.adoc[writing issues] and xref:project-management:github.adoc[project organization].
 
@@ -452,8 +452,8 @@ Continue with xref:containers:docker/dockerfile-basics.adoc#cpp-docker[Build and
 [#reproducibility]
 == Reproduce from a clean checkout
 
-Document the repository revision, software versions, input data, command, expected result and output location. Ask a partner to execute using only those instructions. Record any manual step as an issue. Do not depend on uncommitted files or private paths.
+Document the repository revision, software versions, input data, command, expected result and output location. For the individual FEM project, repeat the run yourself from a fresh clone using only the README. For team exercises, ask a partner to follow the same steps. Record any manual step as an issue. Do not depend on uncommitted files or private paths.
 
 == Self-check
 
-Can you explain each staged change, reproduce a failure, read CI output and show that a partner obtained the expected result? These are the working habits required in the xref:project.adoc[M1 project].
+Can you explain each staged change, reproduce a failure, read CI output and reproduce the expected result from a fresh clone? These are the working habits required in the xref:project.adoc[M1 project].

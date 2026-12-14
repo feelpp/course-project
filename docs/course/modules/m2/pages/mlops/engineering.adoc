@@ -10,7 +10,7 @@ The simulation stage runs {feelpp} in Apptainer under Slurm on Gaya. The ML stag
 
 Test that generated case inputs match their sampled parameters, invalid ranges/non-finite inputs are rejected, and output extraction detects missing columns, failed jobs and mismatched sample IDs. Test split disjointness by parameter group, artifact reload and prediction shape/finite values. Include an end-to-end smoke test from a small recorded simulation-output fixture to inference.
 
-On each PR, GitHub Actions installs the locked ML environment and runs pytest plus the fixture pipeline. It must not need Gaya credentials or submit expensive jobs from an untrusted PR. Run the real {feelpp} smoke case through the approved Gaya process and attach the job/solver evidence to the reviewed revision. Automate this stage only when an authorized runner and resource policy are established.
+On each PR, GitHub Actions installs the locked ML environment and runs pytest plus the fixture pipeline. It must not need Gaya credentials or submit expensive jobs from an untrusted PR. Run the real {feelpp} smoke case through the approved Gaya process and attach the job and solver logs to the reviewed revision. Automate this stage only when an authorized runner and resource policy are established.
 
 CI detects regressions; continuous delivery prepares tested artifacts. The course deployment targets are a scheduled scientific application and a batch predictor, not necessarily a public web service. Reuse xref:git-github:github-actions.adoc[GitHub Actions] and xref:software:release-engineering-weather.adoc[release practices].
 
@@ -28,7 +28,7 @@ Log sample count, invalid/out-of-domain requests, inference duration and model i
 
 == Review exercise
 
-Pass a malformed simulation output to the collector and a wrong-unit/out-of-range input to inference. Both must fail or flag according to the documented contract. Reload the chosen artifact in a clean environment, predict held-out cases, and compare with preserved solver references. Attach the evidence to a PR.
+Pass a malformed simulation output to the collector and a wrong-unit/out-of-range input to inference. Both must fail or flag according to the documented contract. Reload the chosen artifact in a clean environment, predict held-out cases, and compare with preserved solver references. Attach the test results and prediction comparison to a PR.
 
 == Self-check
 

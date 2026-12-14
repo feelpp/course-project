@@ -11,12 +11,15 @@ See `m1-m2-audit.md` for the inventory and versioning decision.
 ----
 npm ci
 npm run antora
-npm run preview:build
+npm run check:search
+npm start -- -p 8010 -c-1
 ----
 
 The build creates/uses `.venv-antora`, generates the existing notebook attachments and writes `public/`.
 It fails on Antora warnings/errors and checks generated local page links and fragments, course-wide breadcrumbs/pagination, and both directions of the Apptainer reading sequence.
-The notebook converter's existing `Unsupported nodes [open]` warning is independent of Antora's logger; the generated notebooks still require their own content review.
+Run `npm run check:search` after every build. It checks generated Pagefind assets, indexed M1/M2 content and the search paths used under the GitHub Pages prefix. For a browser check, search for `quadrature` from M2 and `surrogate` from M1. Open a result and check that the correct heading is visible.
+
+To test a downloaded UI bundle without changing `site.yml`, run `npm run antora -- --ui-bundle-url /absolute/path/to/ui-bundle.zip`. Review notebook text as well as code cells. Prefer section headings to open blocks for material exported to Jupyter.
 Preview runs on port 8010. External websites are not crawled by the link checker.
 
 The header's *Download the Notebooks* serves `cours-project.zip` directly from GitHub Pages. `scripts/build-course-bundle.py` recreates a minimal archive containing only current `page-jupyter` notebooks and the VS Code/uv files in `support/course-bundle/`. The project-root TOML belongs to administrative tools and is not included. No HTML, page sources, presentations, unrelated datasets or extra demonstration notebooks are packaged.

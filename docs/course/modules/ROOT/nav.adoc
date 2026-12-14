@@ -35,6 +35,7 @@
 ** xref:m1:project.adoc[Objectives]
 ** xref:m1:project.adoc#workflow[Expected workflow and GitHub organization]
 ** xref:m1:project.adoc#cpp-project-workflow[C++ build, testing and delivery]
+** xref:m1:project.adoc#python-project-workflow[Python environment, testing and delivery]
 ** xref:m1:project.adoc#deliverables[Deliverables]
 ** xref:m1:project.adoc#assessment[Assessment]
 ** xref:csmi::index.adoc[Project topics by cohort]

@@ -26,7 +26,7 @@ The following two views illustrate the expected outputs of the numerical stage. 
 
 image::thermal-fin-mesh-3d.png[3D tetrahedral mesh of the four-fin heat sink,align="center",width=900]
 
-.*Figure 1. 3D mesh.* The volume is discretized with tetrahedral elements around the central post and the four fins. Before launching a campaign, check the element quality, the four-fin geometry, the `Gamma_root` marker and all external markers. A successful meshing command alone is not evidence that the physical groups required by the Heat model are correct.
+.*Figure 1. 3D mesh.* The volume is discretized with tetrahedral elements around the central post and the four fins. Before launching a campaign, check the element quality, the four-fin geometry, the `Gamma_root` marker and all external markers. Inspect the physical groups required by the Heat model even when meshing succeeds.
 
 image::thermal-fin-temperature-3d.png[3D temperature field in the four-fin heat sink,align="center",width=900]
 
@@ -220,7 +220,7 @@ Propose a data-row schema linking `(L, t, Bi)` to `mean_root_temperature` and it
 * Your commands, scripts and configurations, with the generator revision and an explanation of your changes.
 * Job IDs and logs, measurements and their comparison; keep the mesh and results in the designated storage space with their checksums.
 * A ParaView screenshot with a legend and physical interpretation.
-* A short report stating what works, the obstacles encountered and the remaining checks. Report a failed MPI run as a failure.
+* A short session report stating what works, the obstacles encountered and the remaining checks. Report a failed MPI run as a failure.
 
 Another pair must be able to reproduce your workflow from these materials. Version scripts and small configuration files in Git; keep the SIF and large outputs in the designated storage space.
 
