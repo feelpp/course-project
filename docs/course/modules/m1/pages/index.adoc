@@ -20,7 +20,7 @@ Keep one small scientific repository throughout the path. Each lesson should imp
 . xref:containers:docker/dockerfile-basics.adoc#cpp-docker[Run and deliver a C++ program with Docker].
 . xref:gaya.adoc[Gaya and basic HPC operations]: login node → scheduler → compute node.
 . xref:workflow.adoc#reproducibility[Reproduce from a clean checkout].
-. xref:project.adoc[M1 semester project].
+. xref:project.adoc[Individual FEM semester project] in xref:project.adoc#cpp-project-workflow[C++] or xref:project.adoc#python-project-workflow[Python], as assigned.
 
 The shared scientific target is xref:m2:feelpp-gaya.adoc[deploying {feelpp} on Gaya with Slurm and Apptainer]. M1 establishes the remote-computing and development skills needed to reach it.
 
@@ -28,4 +28,4 @@ The shared scientific target is xref:m2:feelpp-gaya.adoc[deploying {feelpp} on G
 
 From a clean checkout, run a Python computation, compile a {cpp} program, submit a short job on Gaya and open a PR containing a test and reproduction instructions. Explain where each process runs and what is committed.
 
-Use xref:ROOT:assessment.adoc[competency evidence] to identify remaining gaps.
+Use xref:ROOT:assessment.adoc[the assessment criteria] to identify remaining gaps.

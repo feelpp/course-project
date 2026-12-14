@@ -37,14 +37,14 @@ By the end, students should be able to:
 
 - explain practical differences between Agile and Waterfall
 - observe how each model handles change requests
-- evaluate collaboration quality using evidence (issues, PRs, cycle time, rework)
+- evaluate collaboration quality using issues, PRs, cycle time and rework
 
 == In-Class Plan (60 minutes)
 
 1. `10 min` briefing and model rules
 2. `35 min` implementation sprint
 3. `5 min` change request injection
-4. `10 min` checkpoint and evidence capture
+4. `10 min` checkpoint and progress log
 
 == Shared Backlog for Both Groups
 
@@ -81,7 +81,7 @@ Midway change request (at minute 45):
 - Change request handled as formal scope change note
 - Merge after verification phase only
 
-== Evidence to Collect During Class
+== What to Record During Class
 
 Each group must capture:
 

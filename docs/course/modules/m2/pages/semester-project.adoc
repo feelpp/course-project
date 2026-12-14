@@ -20,7 +20,11 @@ The expected continuation is:
 
 == Deliverables
 
-Provide the scientific report, source at an identified commit/release, automated tests, CI evidence, environment/container definitions, data/artifact provenance, execution instructions and an independently checked reproduction record. Include individual contributions and AI-use disclosure when applicable. Agree dates and topic-specific requirements with the supervisor.
+Follow the xref:mlops/project.adoc#_deliverables[complete submission checklist] for the thermal-fin project. Use the same private repository and submit all material in English. Tag the revision containing the reproducible workflow, tests, CI results, environment definitions, artifact records and presentation PDF.
+
+Include the optimisation objective, constraints, selected parameters and comparison between the surrogate prediction and a fresh four-fin simulation. Explain the discrepancy and whether the design meets the constraints. Record each student's contribution, the partner reproduction check and any permitted AI use.
+
+Both students present and answer questions in English. No separate written project report is required. The short report for xref:session2-thermal-fin.adoc[session 2] documents that practical only.
 
 == Assessment
 

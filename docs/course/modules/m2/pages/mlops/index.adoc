@@ -42,6 +42,7 @@ Use manifests and hashes for the first dataset; add DVC only when dataset histor
 == Learning route
 
 . xref:feelpp-gaya.adoc[Deploy and verify one {feelpp} case on Gaya].
+. xref:session2-thermal-fin.adoc[Check the four-fin simulation on Gaya] before scaling up.
 . xref:mlops/lifecycle.adoc[Prepare a simulation dataset and track learning experiments].
 . xref:mlops/engineering.adoc[Automate, test, package and verify inference].
 . xref:mlops/project.adoc[Build the complete simulation-to-ML project].

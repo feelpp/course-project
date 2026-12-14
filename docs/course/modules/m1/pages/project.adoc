@@ -2,17 +2,21 @@
 
 == Objectives
 
-Answer a scientific question while demonstrating autonomy in Linux, Python/{cpp}, remote computing and collaborative software practice. Agree the topic and scientific validation with the supervisor. Existing xref:csmi::2026/m1-s2/topics/index.adoc[2026 M1 S2 topics] remain available as that cohort's material; future assignments and deadlines are announced by the teaching team.
+Implement and validate a finite element method (FEM) for the two-dimensional Poisson equation. Start with a Gmsh mesh and finish with a solution you can inspect in ParaView. Use a known solution to check the accuracy of your implementation.
+
+IMPORTANT: The FEM project is *individual*. Work in your assigned private repository. The group GitHub exercises use separate repositories. For other assignments, follow the instructions for your cohort in xref:csmi::index.adoc[CSMI project topics].
 
 [#workflow]
 == Expected workflow and GitHub organization
 
-Maintain a repository with source, tests, small fixtures, environment instructions and a README. Use issues, branches, PRs, reviews, labels, milestones and a GitHub Project board. Record each member's contributions. Apply xref:workflow.adoc[testing/basic CI] to changes; use xref:gaya.adoc[Gaya] when remote execution is appropriate.
+Read `project.tex` for the mathematics and `EVALUATION.adoc` for the milestones and proposed rubric. Follow the language track assigned by your instructors. Use your own repository for all submissions. The public templates below are references.
+
+For each change, open an issue with acceptance criteria, work on a branch and link the pull request (PR) to the issue. Review your own diff, record the commands and results, and resolve failures before merging. Use milestones to group issues by version. No peer approval is required.
 
 [#cpp-project-workflow]
 == C++ build, testing and delivery
 
-The FEM semester project is individual. Work through the course examples below in order and apply each step in your own FEM repository.
+Use the https://github.com/feelpp/course.project-fe[C++ FEM template] as a reference. Ignore historical dates and weights in its `project.tex`. Apply the course examples in order.
 
 . xref:software:repo/organization.adoc[Organize and build a C++ program] using explicit CMake commands.
 . xref:workflow.adoc#cpp-testing[Run numerical tests with CTest and GitHub Actions].
@@ -20,18 +24,42 @@ The FEM semester project is individual. Work through the course examples below i
 . xref:workflow.adoc#cpack[Package an executable as an archive or Debian package].
 . xref:containers:docker/dockerfile-basics.adoc#cpp-docker[Build, run and deliver the Docker image].
 
-For each change in your FEM repository, open an issue with acceptance criteria, work on a branch and open a PR that links to the issue. Include the commands and results, then review your own diff. Use the FEM assignment brief and rubric for the required deliverables and milestones.
+[#python-project-workflow]
+== Python environment, testing and delivery
+
+The https://github.com/feelpp/course.project-fe-python[Python FEM template] uses Python 3.12, NumPy and SciPy. You can complete this track entirely in Python. Install https://docs.astral.sh/uv/getting-started/installation/[uv] and run the following commands at the root of your assigned repository.
+
+[source,bash]
+----
+uv sync --locked
+uv run --locked python examples/example_evaluator.py
+uv run --locked python examples/example_assembly.py
+----
+
+The first example should print `f(1.2, 2.2) = 0.29296494`. The second should return `[1. 2. 3. 4.]` with a residual close to zero. These examples check your setup. You still need to implement and test the FEM solver.
+
+. Keep dependencies in `pyproject.toml` and commit `uv.lock`. Add pytest as a development dependency and write a numerical test with a known answer.
+. Expose a command-line interface (CLI), build a wheel and verify the installed command in a clean environment.
+. Use xref:workflow.adoc#ci[GitHub Actions] to run the tests on pushes and PRs, build the wheel and retain the PDFs as artifacts.
+. Build and run the Docker image in CI with a small mesh. Document the input and output mounts. The xref:software:python-e2e-weather-workshop.adoc[Python workshop] illustrates packaging, CI and Docker on a different application.
 
 [#deliverables]
 == Deliverables
 
-* A report describing the problem, method, validation and limits.
-* Source at an identified commit/tag, tests and CI run results.
-* Input provenance and instructions for environment setup and execution, including a scheduler script when needed.
-* A clean-checkout reproduction record with commands and expected results.
-* Issue/PR/review links, contribution statement and any permitted AI-use disclosure.
+[cols="1,4",options="header"]
+|===
+|Milestone |What to show
+|V0 |Verify access, restate the problem, plan issues, run the starter examples and start `AI-DISCLOSURE.adoc`.
+|V1 |Demonstrate a first executable or CLI, a numerical test in CI, a PR with self-review and a working Docker image.
+|V2 |Validate mesh input, quadrature, assembly, boundary conditions and a complete solve. Test invalid input and a regression. Record the commands, expected results and tolerances from a clean checkout.
+|V3 |Tag the release. Link the commit, passing CI run, identified image, code and tests. Include the wheel for Python. Submit the report and slides as LaTeX sources and PDFs, complete the AI journal and demonstrate the result.
+|===
+
+Follow `AI-USAGE.adoc` and the xref:ROOT:ai-use.adoc[CSMI disclosure instructions] throughout the project, including when you use assistance for documentation or slides.
 
 [#assessment]
 == Assessment
 
-Demonstrate scientific correctness, a reproducible workflow, code quality and collaboration. In an individual practical/oral check, explain your contribution, operate the shell/Git workflow, run Python, compile a small {cpp} program and interpret a job or test failure. See xref:ROOT:assessment.adoc[M1 competencies]. Dates and grading weights are supplied with the assignment.
+Explain a change, justify a design choice, build or install your project, run a case and diagnose a test or CI failure. Both tracks assess the same scientific and software skills. The build criterion covers CMake and CTest for C++, and a locked environment, a wheel and an installed CLI for Python.
+
+See the https://github.com/feelpp/course.project-fe/blob/main/EVALUATION.adoc[C++ rubric] or the https://github.com/feelpp/course.project-fe-python/blob/main/EVALUATION.adoc[Python rubric] for the proposed marks out of 20. The teaching team confirms dates and grading arrangements. The xref:ROOT:assessment.adoc[course competencies] also cover practical exercises outside the FEM project.

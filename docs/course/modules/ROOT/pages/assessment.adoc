@@ -1,10 +1,10 @@
 = Competencies and assessment
 
-Project output is one source of evidence. Individual practical checks and oral/code walkthroughs establish that each student can explain and reproduce their contribution. The teaching team announces timing, grading weights and the xref:ai-use.adoc[AI mode] for each assessment.
+You will demonstrate your skills through project submissions, individual practical checks and oral code walkthroughs. The teaching team announces timing, grading weights and the xref:ai-use.adoc[AI mode] for each assessment.
 
 [cols="1,3,3",options="header"]
 |===
-|Level |Expected competency |Evidence
+|Level |Expected competency |How to demonstrate it
 |M1 |Use shell/files/processes, SSH and VS Code Remote SSH; operate on Gaya.
 |Live session: locate an input, connect, submit a short job and retrieve stdout/stderr.
 |M1 |Use staging, branches, remotes, history and a simple conflict resolution; collaborate with issues and PRs.
@@ -21,7 +21,7 @@ Project output is one source of evidence. Individual practical checks and oral/c
 
 == Project review
 
-Assess correctness, reproducibility, collaboration and explanation. A sophisticated model does not compensate for an unrepeatable pipeline. A passing CI badge does not establish scientific validity.
+Assess scientific correctness, reproducibility and the ability to explain design choices. For the individual M1 FEM project, assess self-review and the build process in the assigned language. Assess collaboration in team exercises and the M2 project. A sophisticated model does not compensate for an unrepeatable pipeline. A passing CI badge does not establish scientific validity.
 
 * xref:m1:project.adoc#assessment[M1 project criteria]
 * xref:m2:mlops/project.adoc#assessment[MLOps project criteria]
