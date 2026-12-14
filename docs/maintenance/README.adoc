@@ -22,6 +22,8 @@ Run `npm run check:search` after every build. It checks generated Pagefind asset
 To test a downloaded UI bundle without changing `site.yml`, run `npm run antora -- --ui-bundle-url /absolute/path/to/ui-bundle.zip`. Review notebook text as well as code cells. Prefer section headings to open blocks for material exported to Jupyter.
 Preview runs on port 8010. External websites are not crawled by the link checker.
 
+The repository uses *GitHub Actions* as the Pages source. CI uploads the checked `public/` directory as a Pages artifact. Only pushes to `master` or `main` deploy it through the `github-pages` environment. Pull requests can verify the archive without publishing. The legacy `gh-pages` branch is no longer updated.
+
 The header's *Download the Notebooks* serves `cours-project.zip` directly from GitHub Pages. `scripts/build-course-bundle.py` recreates a minimal archive containing only current `page-jupyter` notebooks and the VS Code/uv files in `support/course-bundle/`. The project-root TOML belongs to administrative tools and is not included. No HTML, page sources, presentations, unrelated datasets or extra demonstration notebooks are packaged.
 
 Update dependencies in the bundle TOML, run `uv lock --project support/course-bundle`, and commit the resulting `uv.lock`. Students extract the folder, run `uv sync --locked` and select `.venv` as their notebook kernel. Native Feel++ requirements remain documented separately. If a notebook needs an existing local input file, add it to `NOTEBOOK_RESOURCES` in the builder; do not include entire resource directories.
