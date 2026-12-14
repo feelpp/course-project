@@ -1,8 +1,8 @@
 name: CI
 
-on: 
+on:
   push:
-    branches: 
+    branches:
       - main
       - master
     paths-ignore:
@@ -16,15 +16,17 @@ on:
     paths-ignore:
       - '.github/workflows/init.yml'
 
-jobs:
+permissions:
+  contents: read
 
+jobs:
   build_docs:
     runs-on: ubuntu-22.04
     name: Build, Install, Package documentation
     if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'docs skip') }}
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/setup-node@v5
+    - uses: actions/setup-node@v7
       with:
         node-version: '22'
     - name: Generate Antora Site
@@ -34,9 +36,25 @@ jobs:
     - name: Verify the Pagefind index and course search
       run: npm run check:search
 
-    - name: Deploy
-      if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-      uses: JamesIves/github-pages-deploy-action@v4
+    - name: Package the verified site for GitHub Pages
+      uses: actions/upload-pages-artifact@v5
       with:
-        branch: gh-pages
-        folder: public
+        path: public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build_docs
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
