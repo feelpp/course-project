@@ -17,9 +17,6 @@
 <link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
 <script>!function(l,p){if(l.protocol!==p&&l.host=="docs.antora.org"){l.protocol=p}else if(/\.gitlab\.io$/.test(l.host)){l.replace(p+"//docs.antora.org"+l.pathname.substr(l.pathname.indexOf("/",1))+l.search+l.hash)}}(location,"https:")</script>
 
-<script src="../_/js/vendor/tabs-block-extension.js"></script>
-<script src="../_/js/vendor/tabs-block-behavior.js"></script>
-
 
 
 <script type="text/x-mathjax-config">
@@ -272,6 +269,9 @@ MathJax.Hub.Config({
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="m1/project.html#cpp-project-workflow">C++ build, testing and delivery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="m1/project.html#python-project-workflow">Python environment, testing and delivery</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="m1/project.html#deliverables">Deliverables</a>
@@ -785,7 +785,7 @@ MathJax.Hub.Config({
 <p>Do not blindly execute generated shell commands. Explain their paths, expansions, permissions and side effects first.</p>
 </li>
 <li>
-<p>Check generated code, dependencies, citations and scientific results against evidence. A plausible output is not validation.</p>
+<p>Check generated code, dependencies, citations and scientific results against original sources and independent calculations. A plausible output is not validation.</p>
 </li>
 <li>
 <p>Add tests for the intended behaviour, including failure cases. Check units, data leakage, numerical tolerances and reproducibility independently of the assistant&#8217;s explanation.</p>
@@ -798,7 +798,18 @@ MathJax.Hub.Config({
 </div>
 </div>
 <div class="sect1">
-<h2 id="_assessment_modes"><a class="anchor" href="#_assessment_modes"></a>1. Assessment modes</h2>
+<h2 id="_full_disclosure_for_the_m1_fem_project"><a class="anchor" href="#_full_disclosure_for_the_m1_fem_project"></a>1. Full disclosure for the M1 FEM project</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Follow the <a href="https://master-csmi.github.io/csmi/en/csmi/ai-policy.html">CSMI AI policy</a> and <code>AI-USAGE.adoc</code> in your repository. Keep <code>AI-DISCLOSURE.adoc</code> up to date from V0. Include code completion, agents and assistance with tests, figures, writing or slides.</p>
+</div>
+<div class="paragraph">
+<p>For each session or group of related suggestions, record the date, tool, provider and model version when available. Summarize the request, name the affected files or PRs, explain what you kept, changed or rejected, and link to your independent checks. Reference the entries in your PRs and summarize your use in the report and presentation. If you used no AI tools, state this explicitly.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_assessment_modes"><a class="anchor" href="#_assessment_modes"></a>2. Assessment modes</h2>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -826,12 +837,12 @@ MathJax.Hub.Config({
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">AI-critical exercise</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Evaluate supplied or generated output; identify errors and demonstrate corrections with evidence.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Evaluate supplied or generated output; identify errors and verify corrections with tests or references.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>The teaching team states the mode for each assessment. Permission in a project does not extend automatically to an individual check. See <a href="assessment.html" class="xref page">assessment evidence</a>.</p>
+<p>The teaching team states the mode for each assessment. Permission in a project does not extend automatically to an individual check. See <a href="assessment.html" class="xref page">assessment criteria</a>.</p>
 </div>
 </div>
 </div>

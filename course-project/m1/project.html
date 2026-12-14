@@ -17,9 +17,6 @@
 <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
 <script>!function(l,p){if(l.protocol!==p&&l.host=="docs.antora.org"){l.protocol=p}else if(/\.gitlab\.io$/.test(l.host)){l.replace(p+"//docs.antora.org"+l.pathname.substr(l.pathname.indexOf("/",1))+l.search+l.hash)}}(location,"https:")</script>
 
-<script src="../../_/js/vendor/tabs-block-extension.js"></script>
-<script src="../../_/js/vendor/tabs-block-behavior.js"></script>
-
 
 
 <script type="text/x-mathjax-config">
@@ -272,6 +269,9 @@ MathJax.Hub.Config({
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#cpp-project-workflow">C++ build, testing and delivery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="#python-project-workflow">Python environment, testing and delivery</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="#deliverables">Deliverables</a>
@@ -766,7 +766,19 @@ MathJax.Hub.Config({
 <h2 id="_objectives"><a class="anchor" href="#_objectives"></a>1. Objectives</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Answer a scientific question while demonstrating autonomy in Linux, Python/C++, remote computing and collaborative software practice. Agree the topic and scientific validation with the supervisor. Existing <a href="../../csmi/2026/m1-s2/topics/index.html" class="xref page">2026 M1 S2 topics</a> remain available as that cohort&#8217;s material; future assignments and deadlines are announced by the teaching team.</p>
+<p>Implement and validate a finite element method (FEM) for the two-dimensional Poisson equation. Start with a Gmsh mesh and finish with a solution you can inspect in ParaView. Use a known solution to check the accuracy of your implementation.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+The FEM project is <strong>individual</strong>. Work in your assigned private repository. The group GitHub exercises use separate repositories. For other assignments, follow the instructions for your cohort in <a href="../../csmi/index.html" class="xref page">CSMI project topics</a>.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -774,7 +786,10 @@ MathJax.Hub.Config({
 <h2 id="workflow"><a class="anchor" href="#workflow"></a>2. Expected workflow and GitHub organization</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Maintain a repository with source, tests, small fixtures, environment instructions and a README. Use issues, branches, PRs, reviews, labels, milestones and a GitHub Project board. Record each member&#8217;s contributions. Apply <a href="workflow.html" class="xref page">testing/basic CI</a> to changes; use <a href="gaya.html" class="xref page">Gaya</a> when remote execution is appropriate.</p>
+<p>Read <code>project.tex</code> for the mathematics and <code>EVALUATION.adoc</code> for the milestones and proposed rubric. Follow the language track assigned by your instructors. Use your own repository for all submissions. The public templates below are references.</p>
+</div>
+<div class="paragraph">
+<p>For each change, open an issue with acceptance criteria, work on a branch and link the pull request (PR) to the issue. Review your own diff, record the commands and results, and resolve failures before merging. Use milestones to group issues by version. No peer approval is required.</p>
 </div>
 </div>
 </div>
@@ -782,7 +797,7 @@ MathJax.Hub.Config({
 <h2 id="cpp-project-workflow"><a class="anchor" href="#cpp-project-workflow"></a>3. C++ build, testing and delivery</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The FEM semester project is individual. Work through the course examples below in order and apply each step in your own FEM repository.</p>
+<p>Use the <a href="https://github.com/feelpp/course.project-fe">C++ FEM template</a> as a reference. Ignore historical dates and weights in its <code>project.tex</code>. Apply the course examples in order.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -803,40 +818,88 @@ MathJax.Hub.Config({
 </li>
 </ol>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="python-project-workflow"><a class="anchor" href="#python-project-workflow"></a>4. Python environment, testing and delivery</h2>
+<div class="sectionbody">
 <div class="paragraph">
-<p>For each change in your FEM repository, open an issue with acceptance criteria, work on a branch and open a PR that links to the issue. Include the commands and results, then review your own diff. Use the FEM assignment brief and rubric for the required deliverables and milestones.</p>
+<p>The <a href="https://github.com/feelpp/course.project-fe-python">Python FEM template</a> uses Python 3.12, NumPy and SciPy. You can complete this track entirely in Python. Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> and run the following commands at the root of your assigned repository.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">uv sync --locked
+uv run --locked python examples/example_evaluator.py
+uv run --locked python examples/example_assembly.py</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first example should print <code>f(1.2, 2.2) = 0.29296494</code>. The second should return <code>[1. 2. 3. 4.]</code> with a residual close to zero. These examples check your setup. You still need to implement and test the FEM solver.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Keep dependencies in <code>pyproject.toml</code> and commit <code>uv.lock</code>. Add pytest as a development dependency and write a numerical test with a known answer.</p>
+</li>
+<li>
+<p>Expose a command-line interface (CLI), build a wheel and verify the installed command in a clean environment.</p>
+</li>
+<li>
+<p>Use <a href="workflow.html#ci" class="xref page">GitHub Actions</a> to run the tests on pushes and PRs, build the wheel and retain the PDFs as artifacts.</p>
+</li>
+<li>
+<p>Build and run the Docker image in CI with a small mesh. Document the input and output mounts. The <a href="../software/python-e2e-weather-workshop.html" class="xref page">Python workshop</a> illustrates packaging, CI and Docker on a different application.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="deliverables"><a class="anchor" href="#deliverables"></a>4. Deliverables</h2>
+<h2 id="deliverables"><a class="anchor" href="#deliverables"></a>5. Deliverables</h2>
 <div class="sectionbody">
-<div class="ulist">
-<ul>
-<li>
-<p>A report describing the problem, method, validation and limits.</p>
-</li>
-<li>
-<p>Source at an identified commit/tag, tests and CI run results.</p>
-</li>
-<li>
-<p>Input provenance and instructions for environment setup and execution, including a scheduler script when needed.</p>
-</li>
-<li>
-<p>A clean-checkout reproduction record with commands and expected results.</p>
-</li>
-<li>
-<p>Issue/PR/review links, contribution statement and any permitted AI-use disclosure.</p>
-</li>
-</ul>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Milestone</th>
+<th class="tableblock halign-left valign-top">What to show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verify access, restate the problem, plan issues, run the starter examples and start <code>AI-DISCLOSURE.adoc</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Demonstrate a first executable or CLI, a numerical test in CI, a PR with self-review and a working Docker image.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validate mesh input, quadrature, assembly, boundary conditions and a complete solve. Test invalid input and a regression. Record the commands, expected results and tolerances from a clean checkout.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tag the release. Link the commit, passing CI run, identified image, code and tests. Include the wheel for Python. Submit the report and slides as LaTeX sources and PDFs, complete the AI journal and demonstrate the result.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Follow <code>AI-USAGE.adoc</code> and the <a href="../ai-use.html" class="xref page">CSMI disclosure instructions</a> throughout the project, including when you use assistance for documentation or slides.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="assessment"><a class="anchor" href="#assessment"></a>5. Assessment</h2>
+<h2 id="assessment"><a class="anchor" href="#assessment"></a>6. Assessment</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Demonstrate scientific correctness, a reproducible workflow, code quality and collaboration. In an individual practical/oral check, explain your contribution, operate the shell/Git workflow, run Python, compile a small C++ program and interpret a job or test failure. See <a href="../assessment.html" class="xref page">M1 competencies</a>. Dates and grading weights are supplied with the assignment.</p>
+<p>Explain a change, justify a design choice, build or install your project, run a case and diagnose a test or CI failure. Both tracks assess the same scientific and software skills. The build criterion covers CMake and CTest for C++, and a locked environment, a wheel and an installed CLI for Python.</p>
+</div>
+<div class="paragraph">
+<p>See the <a href="https://github.com/feelpp/course.project-fe/blob/main/EVALUATION.adoc">C++ rubric</a> or the <a href="https://github.com/feelpp/course.project-fe-python/blob/main/EVALUATION.adoc">Python rubric</a> for the proposed marks out of 20. The teaching team confirms dates and grading arrangements. The <a href="../assessment.html" class="xref page">course competencies</a> also cover practical exercises outside the FEM project.</p>
 </div>
 </div>
 </div>

@@ -17,9 +17,6 @@
 <link rel="icon" href="../_/img/favicon.ico" type="image/x-icon">
 <script>!function(l,p){if(l.protocol!==p&&l.host=="docs.antora.org"){l.protocol=p}else if(/\.gitlab\.io$/.test(l.host)){l.replace(p+"//docs.antora.org"+l.pathname.substr(l.pathname.indexOf("/",1))+l.search+l.hash)}}(location,"https:")</script>
 
-<script src="../_/js/vendor/tabs-block-extension.js"></script>
-<script src="../_/js/vendor/tabs-block-behavior.js"></script>
-
 
 
 <script type="text/x-mathjax-config">
@@ -272,6 +269,9 @@ MathJax.Hub.Config({
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="m1/project.html#cpp-project-workflow">C++ build, testing and delivery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="m1/project.html#python-project-workflow">Python environment, testing and delivery</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="m1/project.html#deliverables">Deliverables</a>
@@ -783,7 +783,7 @@ MathJax.Hub.Config({
 <p>10–40 min: <a href="containers/apptainer/tutorial.html" class="xref page">pull, inspect, execute, bind data and compute a result</a>.</p>
 </li>
 <li>
-<p>40–55 min: <a href="m2/feelpp-gaya.html" class="xref page">Feel++ deployment on Gaya</a> with a preflighted case/SIF and <a href="m2/reproducibility.html" class="xref page">reproduction evidence</a>.</p>
+<p>40–55 min: <a href="m2/feelpp-gaya.html" class="xref page">Feel++ deployment on Gaya</a> with a preflighted case/SIF and <a href="m2/reproducibility.html" class="xref page">reproduction records</a>.</p>
 </li>
 <li>
 <p>55–70 min: <a href="m2/mlops/index.html" class="xref page">MLOps lifecycle</a>.</p>
@@ -805,7 +805,7 @@ MathJax.Hub.Config({
 <p>Use <a href="m2/session2-thermal-fin.html" class="xref page">the thermal-fin assignment</a>. Students write their own configuration adaptations and Slurm scripts; give documentation pointers and diagnostic questions, not a completed pipeline. Before class, stage the pinned generator and its four templates, Python Liquid environment, shared SIF/checksum and a teacher reference run. Supply the Gaya partition/account, module names, shared working directory and SIF path. Verify that Gmsh with OpenCASCADE is available either in the image or natively.</p>
 </div>
 <div class="paragraph">
-<p>Run the exact two-fin 3D case at one and four ranks on the teaching allocation. Validate the MPI communicator size, physical boundary markers, mesh quality, solver convergence, exported field names and mean-temperature CSV; establish a reference tolerance and memory/time budget. Preflight both the hybrid MPI launcher and native fallback; do not infer MPI compatibility from a successful one-rank run. Prepare ParaView access and record the versions used. If queue time exceeds the session budget, provide reference output for visualization after students have submitted their own jobs; keep this distinct from their execution evidence.</p>
+<p>Run the assigned four-fin 3D case at one and four ranks on the teaching allocation. Validate the MPI communicator size, physical boundary markers, mesh quality, solver convergence, exported field names and mean-temperature CSV; establish a reference tolerance and memory/time budget. Preflight both the hybrid MPI launcher and native fallback; do not infer MPI compatibility from a successful one-rank run. Prepare ParaView access and record the versions used. If queue time exceeds the session budget, provide reference output for visualization after students have submitted their own jobs; keep this distinct from their job logs.</p>
 </div>
 <div class="paragraph">
 <p>Local generator/mesh validation and the documentation build do not replace this Gaya preflight. Follow the 120-minute timetable on the student page, with a single verified baseline before optional parameter variations.</p>
@@ -814,7 +814,7 @@ MathJax.Hub.Config({
 <p>A read-only SSH inspection of Gaya on 14 September confirmed <code>/usr/bin/feelpp_toolbox_heat</code>, the installed Heat package version <code>0.111.0~preview.14-1</code>, and <code>/opt/apptainer/latest/bin/apptainer</code>. The generator <code>case_generator_thermal_fin.py</code> was not found on PATH, in the installed Feel++ package file lists, or under <code>/usr/share</code>, <code>/usr/local/share</code> and <code>/opt</code>. Students should clone <code>feelpp/feelpp</code> for the generator and templates; this does not require compiling the solver. The inspection did not validate MPI execution or the contents of a SIF.</p>
 </div>
 <div class="paragraph">
-<p>Preparation check (14 September): the pinned generator with Python Liquid 2.1.0 produced the four expected files. Gmsh 4.13.1 meshed the box-shaped two-fin case (<code>L=1</code>, <code>d=0.75</code>, <code>t=0.25</code>, <code>h=0.2</code>) into 5,336 tetrahedra with nonempty <code>Post</code>, <code>Fin_1</code>, <code>Fin_2</code>, <code>Gamma_root</code> and <code>Gamma_ext</code> groups; the root nodes lie at <code>z=0</code>. Gmsh reported one ill-shaped tetrahedron and no errors: review mesh quality during preflight. This local check did not execute Heat, MPI, or ParaView on Gaya.</p>
+<p>Historical check (14 September) on a smaller geometry. Repeat the preflight with four fins before teaching the current practical. At the time, the pinned generator with Python Liquid 2.1.0 produced the four expected files. Gmsh 4.13.1 meshed the box-shaped two-fin case (<code>L=1</code>, <code>d=0.75</code>, <code>t=0.25</code>, <code>h=0.2</code>) into 5,336 tetrahedra with nonempty <code>Post</code>, <code>Fin_1</code>, <code>Fin_2</code>, <code>Gamma_root</code> and <code>Gamma_ext</code> groups; the root nodes lie at <code>z=0</code>. Gmsh reported one ill-shaped tetrahedron and no errors: review mesh quality during preflight. This local check did not execute Heat, MPI, or ParaView on Gaya.</p>
 </div>
 </div>
 </div>
@@ -822,7 +822,7 @@ MathJax.Hub.Config({
 <h2 id="_m1_delivery"><a class="anchor" href="#_m1_delivery"></a>3. M1 delivery</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Introduce VS Code and Remote SSH early. Reuse a scientific repository across shell, Git, Python/C++, Gaya and project-workflow lessons. Pair brief exercises with individual checks; do not delay C++ until the end of M1.</p>
+<p>Introduce VS Code and Remote SSH early. Reuse a scientific repository across shell, Git, Python/C++, Gaya and project-workflow lessons. Pair brief exercises with individual checks. Keep the <a href="m1/project.html" class="xref page">FEM project</a> individual and confirm the assigned language before V0. The Python track uses a wheel and a CLI in place of the CMake build.</p>
 </div>
 </div>
 </div>

@@ -17,9 +17,6 @@
 <link rel="icon" href="../../../_/img/favicon.ico" type="image/x-icon">
 <script>!function(l,p){if(l.protocol!==p&&l.host=="docs.antora.org"){l.protocol=p}else if(/\.gitlab\.io$/.test(l.host)){l.replace(p+"//docs.antora.org"+l.pathname.substr(l.pathname.indexOf("/",1))+l.search+l.hash)}}(location,"https:")</script>
 
-<script src="../../../_/js/vendor/tabs-block-extension.js"></script>
-<script src="../../../_/js/vendor/tabs-block-behavior.js"></script>
-
 
 
 <script type="text/x-mathjax-config">
@@ -272,6 +269,9 @@ MathJax.Hub.Config({
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../m1/project.html#cpp-project-workflow">C++ build, testing and delivery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../m1/project.html#python-project-workflow">Python environment, testing and delivery</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../m1/project.html#deliverables">Deliverables</a>
@@ -1180,7 +1180,7 @@ python -m pytest</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Use acceptance criteria, labels, milestones and a Project board. Each student provides identifiable implementation and review evidence. CI runs inexpensive fixtures/tests; real Gaya execution is recorded separately. Follow <a href="../../git-github/github-review-projects-lab.html" class="xref page">the collaboration lab</a>.</p>
+<p>Use acceptance criteria, labels, milestones and a Project board. Each student links to their own commits, pull requests and reviews. CI runs inexpensive fixtures/tests; real Gaya execution is recorded separately. Follow <a href="../../git-github/github-review-projects-lab.html" class="xref page">the collaboration lab</a>.</p>
 </div>
 <div class="paragraph">
 <p>Team coordination must be visible in GitHub. Use issues to assign work, discuss technical decisions and record acceptance criteria; use pull requests and reviews for implementation and verification. Private conversations may help resolve a question, but they do not replace the English issue or review that records the resulting decision.</p>
@@ -1200,7 +1200,7 @@ python -m pytest</code></pre>
 <tr>
 <th class="tableblock halign-left valign-top">Stage</th>
 <th class="tableblock halign-left valign-top">Deliverable</th>
-<th class="tableblock halign-left valign-top">Acceptance evidence</th>
+<th class="tableblock halign-left valign-top">Acceptance checks</th>
 </tr>
 </thead>
 <tbody>
@@ -1226,7 +1226,7 @@ python -m pytest</code></pre>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">5. Reproduce</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Artifact retrieval, complete instructions and partner reproduction evidence.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Artifact retrieval, complete instructions and a record of the partner’s reproduction run.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Clean-checkout demonstration of the pipeline, with HPC access/resource prerequisites explicit.</p></td>
 </tr>
 </tbody>
@@ -1278,7 +1278,7 @@ python -m pytest</code></pre>
 <p>Engineering: automated/resumable stages, meaningful tests, CI, packaging and artifact handling.</p>
 </li>
 <li>
-<p>Reproducibility/collaboration: independent handoff, focused PRs, reviews and contribution evidence.</p>
+<p>Reproducibility/collaboration: independent handoff, focused PRs, reviews and links to each student’s work.</p>
 </li>
 <li>
 <p>Oral presentation: clear English explanation of the complete workflow, justified results, limitations and shared command of the project by both students.</p>
@@ -1317,7 +1317,7 @@ python -m pytest</code></pre>
 <p><i class="fa fa-square-o"></i> Held-out and new verification predictions are compared with matched Feel++ results using agreed tolerances.</p>
 </li>
 <li>
-<p><i class="fa fa-square-o"></i> Tests/CI cover failures and fixtures; real HPC validation evidence is distinguished.</p>
+<p><i class="fa fa-square-o"></i> CI covers fixtures and failure cases. Keep the logs from real HPC validation runs separate.</p>
 </li>
 <li>
 <p><i class="fa fa-square-o"></i> A partner reproduces the procedure with the documented Gaya access, resources and artifact locations.</p>

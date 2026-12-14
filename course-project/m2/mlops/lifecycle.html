@@ -17,9 +17,6 @@
 <link rel="icon" href="../../../_/img/favicon.ico" type="image/x-icon">
 <script>!function(l,p){if(l.protocol!==p&&l.host=="docs.antora.org"){l.protocol=p}else if(/\.gitlab\.io$/.test(l.host)){l.replace(p+"//docs.antora.org"+l.pathname.substr(l.pathname.indexOf("/",1))+l.search+l.hash)}}(location,"https:")</script>
 
-<script src="../../../_/js/vendor/tabs-block-extension.js"></script>
-<script src="../../../_/js/vendor/tabs-block-behavior.js"></script>
-
 
 
 <script type="text/x-mathjax-config">
@@ -272,6 +269,9 @@ MathJax.Hub.Config({
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../m1/project.html#cpp-project-workflow">C++ build, testing and delivery</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../m1/project.html#python-project-workflow">Python environment, testing and delivery</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../../m1/project.html#deliverables">Deliverables</a>
@@ -825,7 +825,7 @@ MathJax.Hub.Config({
 <h2 id="_train_and_compare"><a class="anchor" href="#_train_and_compare"></a>4. Train and compare</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Start with <code>DummyRegressor</code> as a mean-prediction baseline and a small scaled regression pipeline, such as <code>StandardScaler</code> plus <code>Ridge</code>; a nonlinear regressor is an optional justified comparison. Keep configuration in Git: feature names/order, seed, split manifest, model parameters and output directory.</p>
+<p>Use <code>DummyRegressor</code> as a mean-prediction baseline. Compare it with the method your team registered for the <a href="project.html" class="xref page">thermal-fin project</a>. Each team must register a different method before implementation. Fit any scaling or other preprocessing on the training set only. Keep the feature names and order, seed, split manifest, model parameters and output directory in Git.</p>
 </div>
 <div class="paragraph">
 <p>Report MAE and RMSE in temperature units, maximum absolute error and residuals against the physical parameters. Compare the surrogate error with simulation discretization error. Use <a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn&#8217;s leakage and randomness guidance</a>.</p>
