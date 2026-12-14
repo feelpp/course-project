@@ -23,6 +23,8 @@ jobs:
   build_docs:
     runs-on: ubuntu-22.04
     name: Build, Install, Package documentation
+    outputs:
+      artifact_id: ${{ steps.site.outputs.artifact_id }}
     if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'docs skip') }}
     steps:
     - uses: actions/checkout@v6
@@ -37,6 +39,7 @@ jobs:
       run: npm run check:search
 
     - name: Package the verified site for GitHub Pages
+      id: site
       uses: actions/upload-pages-artifact@v5
       with:
         path: public
@@ -57,4 +60,34 @@ jobs:
       cancel-in-progress: false
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        # Use the known artifact ID until actions/deploy-pages#434 is resolved.
+        uses: actions/github-script@v9
+        timeout-minutes: 12
+        env:
+          ARTIFACT_ID: ${{ needs.build_docs.outputs.artifact_id }}
+        with:
+          script: |
+            const artifact = Number(process.env.ARTIFACT_ID)
+            if (!Number.isSafeInteger(artifact) || artifact <= 0) throw new Error('Invalid Pages artifact ID')
+            const pages = github.rest.repos
+            const { data: deployment } = await pages.createPagesDeployment({
+              ...context.repo,
+              artifact_id: artifact,
+              pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            })
+            const request = { ...context.repo, pages_deployment_id: deployment.id }
+            const deadline = Date.now() + 10 * 60 * 1000
+            while (Date.now() < deadline) {
+              await new Promise(resolve => setTimeout(resolve, 5000))
+              const { data: { status } } = await pages.getPagesDeployment(request)
+              if (status === 'succeed') {
+                core.setOutput('page_url', deployment.page_url)
+                return
+              }
+              if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'].includes(status)) {
+                throw new Error('Pages deployment ended with ' + status)
+              }
+            }
+            await pages.cancelPagesDeployment(request)
+            throw new Error('Pages deployment timed out')
