@@ -12,6 +12,7 @@ cache/
 node_modules/
 jupyter/
 .venv*/
+__pycache__/
 notebooks/
 archive.tar
 archive.tar.gz

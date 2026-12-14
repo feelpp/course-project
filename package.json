@@ -1,7 +1,7 @@
 {
   "name": "course-project",
   "version": "1.0.0",
-  "description": "Introduction to Github and CI/CD",
+  "description": "M1 and M2 scientific software and MLOps course",
   "main": "reveal.js",
   "scripts": {
     "clean": "rm -rf html",
@@ -16,13 +16,12 @@
     "type": "git",
     "url": "git+https://github.com/feelpp/course-project"
   },
-  "keywords": [],
   "author": "Christophe Prud'homme",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/feelpp/github/issues"
+    "url": "https://github.com/feelpp/course-project/issues"
   },
-  "homepage": "https://github.com/feelpp/github#readme",
+  "homepage": "https://github.com/feelpp/course-project#readme",
   "dependencies": {
     "@antora/cli": "^3.1",
     "@antora/collector-extension": "^1.0.0-alpha.3",
